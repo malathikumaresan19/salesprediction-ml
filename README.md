@@ -40,6 +40,7 @@ sales-prediction-ml/
 │   ├── plots/                  # all generated charts (.png)
 │   ├── metrics.json            # MAE / RMSE / R2 per model
 │   └── best_model.joblib       # trained best model, ready to reload
+├── app.py                       # Streamlit app: explore data + get live predictions
 ├── requirements.txt
 └── README.md
 ```
@@ -72,7 +73,14 @@ python src/eda.py
 
 # 3. train & evaluate models -> saves metrics + best model + charts
 python src/train_model.py
+
+# 4. launch the interactive app (data explorer + live predictions)
+streamlit run app.py
 ```
+
+The app opens in your browser at `http://localhost:8501` with three tabs:
+data & trends, model performance, and a form to predict sales for a chosen
+date/promo spend using the saved model.
 
 ## Results
 
